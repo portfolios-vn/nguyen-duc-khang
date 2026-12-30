@@ -176,15 +176,32 @@ figure img:focus-visible { outline: 3px solid var(--color-accent); outline-offse
 .hero .in { flex: 1; min-height: 0; position: relative; display: flex; align-items: center; }
 .hero .me { position: absolute; left: -24px; bottom: -90px; height: var(--me); filter: drop-shadow(0 18px 22px color-mix(in srgb, var(--color-deep) 30%, transparent)); }
 .hero .me img { display: block; height: 100%; width: auto; max-width: none; aspect-ratio: 648 / 1368; }
-.hero .hi { margin-left: calc(var(--me) * .4737 + 12px); width: 430px; }
+.hero .hi { margin-left: calc(var(--me) * .4737 + 12px); width: min(560px, 41vw); }
 .hero h1 { font-size: min(7.4vw, 96px); white-space: nowrap; } .hero .me-tbc { margin-top: 30px; max-width: 410px; }
+/* About me, in Khang's own words: the two fields are paper slips with a folded corner, like the sheets below */
+.hero .mine { margin-top: 24px; max-width: 520px; font-size: 16px; line-height: 1.5; }
+.hero .abt { display: flex; align-items: center; gap: 14px; font-family: var(--font-display); font-weight: 560; font-size: 26px; line-height: 1.1; letter-spacing: -.02em; } .hero .abt::after { content: ""; flex: 1; height: 2px; background: currentColor; opacity: .35; }
+.hero .intro { margin-top: 12px; font-size: 18px; line-height: 1.45; }
+.hero .into { font-weight: 700; margin-top: 14px; }
+.hero .slips { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 12px; --e: 13px; }
+.hero .slip { display: block; padding: 9px 22px 10px 14px; font-family: var(--font-display); font-weight: 560; font-size: 25px; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; color: var(--color-deep); background: linear-gradient(225deg, transparent calc(var(--e) * .7071), var(--color-surface) calc(var(--e) * .7071 + .5px)); filter: drop-shadow(0 8px 10px color-mix(in srgb, var(--color-deep) 22%, transparent)); transform: rotate(-1.6deg); position: relative; }
+.hero .slip::after { content: ""; position: absolute; top: 0; right: 0; width: var(--e); height: var(--e); background: linear-gradient(225deg, transparent 50%, color-mix(in srgb, var(--color-line) 45%, var(--color-surface)) 50.5%, color-mix(in srgb, var(--color-line) 14%, var(--color-surface)) 85%); }
+.hero .slip.two { transform: rotate(1.3deg); }
+.hero .and { font-family: var(--font-display); font-style: italic; font-size: 19px; }
+.hero .why { margin-top: 20px; padding-left: 14px; border-left: 3px solid var(--color-deep); }
+.hero .why mark { color: inherit; background: linear-gradient(transparent 58%, color-mix(in srgb, var(--color-surface) 78%, transparent) 58%); padding: 0 2px; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.is-ready, .no-gl, .is-loaded) .hero .slip { animation: slip-in .7s cubic-bezier(.2, .8, .2, 1) .5s backwards; } :is(.is-ready, .no-gl, .is-loaded) .hero .slip.two { animation-delay: .64s; }
+  @keyframes slip-in { from { opacity: 0; transform: translateY(18px) rotate(-7deg); } }
+}
+@media (max-height: 800px) { .hero h1 { font-size: min(7.4vw, 96px, 12.5vh); } .hero .lead { font-size: 18px; margin-top: 16px; } .hero .mine { font-size: 15px; line-height: 1.45; margin-top: 18px; } .hero .abt { font-size: 22px; } .hero .intro { font-size: 16.5px; margin-top: 8px; } .hero .into { margin-top: 10px; } .hero .slips { margin-top: 10px; } .hero .slip { font-size: 22px; padding-block: 7px 8px; } .hero .why { margin-top: 16px; } }
 .acad { position: relative; z-index: 2; width: calc(50vw - var(--w) / 2 + 908px); background: linear-gradient(225deg, transparent calc(var(--ear) * .7071), var(--color-surface) calc(var(--ear) * .7071 + .5px)); }
 .acad::after { content: ""; position: absolute; top: 0; right: 0; width: var(--ear); height: var(--ear); background: linear-gradient(225deg, transparent 50%, color-mix(in srgb, var(--color-line) 38%, var(--color-surface)) 50.5%, color-mix(in srgb, var(--color-line) 12%, var(--color-surface)) 80%); }
 .acin { margin-left: calc(50vw - var(--w) / 2); padding: 26px 56px 28px 0; display: grid; grid-template-columns: 260px 1.4fr repeat(4, minmax(0, 1fr)); column-gap: 20px; align-items: start; }
 .acad .sch { margin: 0; } .acad h2 { font-size: 30px; line-height: 1; padding: 0; margin: 0; max-width: none; } .acad .sch p { font-size: 14.5px; line-height: 1.4; margin-top: 10px; }
 .acad .score strong { font-size: 46px; line-height: .9; } .acad .score span { display: block; font-size: 14.5px; line-height: 1.3; margin-top: 10px; }
 @media (max-width: 1200px) {
-  .hero .me { left: 0; } .hero .hi { width: 300px; margin-left: calc(var(--me) * .4737 + 28px); } .hero h1 { font-size: 66px; } .hero .lead { font-size: 18px; margin-top: 20px; } .hero .me-tbc { padding: 12px 14px; margin-top: 20px; } .hero .me-tbc span { font-size: 15px; }
+  .hero .me { left: 0; } .hero .hi { width: min(400px, 39vw); margin-left: calc(var(--me) * .4737 + 28px); } .hero h1 { font-size: min(66px, 12.5vh); } .hero .lead { font-size: 18px; margin-top: 20px; } .hero .me-tbc { padding: 12px 14px; margin-top: 20px; } .hero .me-tbc span { font-size: 15px; } .hero .mine { font-size: 15px; line-height: 1.45; margin-top: 14px; } .hero .abt { font-size: 20px; } .hero .intro { font-size: 15.5px; margin-top: 8px; } .hero .into { margin-top: 8px; } .hero .slips { gap: 8px 8px; margin-top: 8px; --e: 10px; } .hero .slip { font-size: 16.5px; padding: 6px 15px 7px 10px; } .hero .and { font-size: 16px; } .hero .why { margin-top: 14px; }
   .acad { width: 730px; } .acin { grid-template-columns: 190px 1.35fr repeat(4, minmax(0, 1fr)); column-gap: 12px; padding: 20px 50px 22px 0; } .acad .score strong { font-size: 32px; } .acad .score span, .acad .sch p { font-size: 13px; }
 }
 @media (prefers-reduced-motion: no-preference) {
