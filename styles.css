@@ -208,6 +208,25 @@ figure img:focus-visible { outline: 3px solid var(--color-accent); outline-offse
   .hero .me { animation: stand .7s cubic-bezier(.2, .8, .2, 1) both; } @keyframes stand { from { transform: translateY(70px); } to { transform: none; } }
 }
 
+/* Explained pictures: numbered pins on the picture, the same numbers in the list beside it */
+.product { margin-bottom: 40px; } .product:last-child { margin-bottom: 0; } .prh .k { margin-bottom: 10px; }
+.ex { display: grid; grid-template-columns: 748px minmax(0, 1fr); gap: 36px; align-items: start; padding-top: 36px; margin-top: 36px; border-top: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent); }
+.prh + .ex { margin-top: 0; } .prh .go { margin-top: 18px; } .prh { margin-right: 0; } .ex.map { grid-template-columns: 580px minmax(0, 1fr); } .ex.tall { grid-template-columns: 440px minmax(0, 1fr); } .ex.ride { grid-template-columns: 360px minmax(0, 1fr); }
+.product h4 { font: 560 28px/1.15 var(--font-display); letter-spacing: -.02em; } .tx h4 + * { margin-top: 12px; } .tx { font-size: 16.5px; line-height: 1.5; }
+.an { position: relative; } figure.an img:hover { transform: none; }
+.pin { position: absolute; left: var(--x); top: var(--y); width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; display: grid; place-items: center; background: var(--color-deep); color: white; font: 800 16px/1 var(--font-body); box-shadow: 0 0 0 3px white, 0 3px 10px color-mix(in srgb, var(--color-deep) 60%, transparent); pointer-events: none; }
+.key, .steps { list-style: none; padding: 0; counter-reset: k; } .key { margin-top: 18px; display: grid; gap: 14px; } .key + p { margin-top: 18px; }
+.key li { position: relative; padding-left: 44px; counter-increment: k; } .key li::before { content: counter(k); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--color-deep); color: white; font: 800 15px/1 var(--font-body); }
+.key b, .key span, .steps b, .steps span { display: block; } .key b { line-height: 1.6; }
+.ride .k { margin-top: 28px; } .nums { display: flex; gap: 48px; margin-top: 10px; } .nums strong { display: block; font: 560 46px/1.05 var(--font-display); letter-spacing: -.03em; } .nums span { font-weight: 700; font-size: 15px; }
+.how, .duo { padding-top: 36px; margin-top: 36px; border-top: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 18px; font-size: 16px; line-height: 1.5; } .steps b { font: 560 23px/1.2 var(--font-display); letter-spacing: -.02em; margin-bottom: 6px; }
+.duo { display: flex; flex-direction: column; } .duo .heads { order: -1; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; } .duo h4 { font-size: 23px; }
+.key.across { grid-template-columns: repeat(3, 1fr); gap: 28px; font-size: 16px; line-height: 1.5; }
+.next { margin: 36px 0 0 0; padding: 18px 22px; background: color-mix(in srgb, var(--color-background) 46%, var(--color-surface)); } .next b { margin-right: 8px; }
+.lightbox .lb { position: relative; } .lightbox .lb img { display: block; } .lightbox .pin::after { content: attr(data-t); position: absolute; left: 38px; top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 7px 11px; border-radius: 3px; background: var(--color-deep); color: white; font: 700 15px/1 var(--font-body); } .lightbox .pin.lf::after { left: auto; right: 38px; }
+@media (max-width: 1240px) { .ex, .ex.map, .ex.tall, .ex.ride { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px; } .ex.tall, .ex.ride { grid-template-columns: 380px minmax(0, 1fr); } .steps { gap: 20px; } .nums { gap: 28px; } .nums strong { font-size: 38px; } }
+
 
 /* Loader: one line grows, then the page is there. */
 .loader{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--color-background);transition:opacity .3s,visibility .3s}

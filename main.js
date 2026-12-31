@@ -3970,12 +3970,14 @@ window.SHEET = "data:image/webp;base64,UklGRmRGAQBXRUJQVlA4IFhGAQDwAwOdASrAA+QCP
     if (!dlg) {
       dlg = document.createElement('dialog'); dlg.className = 'lightbox';
       var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Close';
-      dlg.appendChild(b); dlg.appendChild(document.createElement('img')); document.body.appendChild(dlg);
+      var box = document.createElement('div'); box.className = 'lb'; box.appendChild(document.createElement('img')); dlg.appendChild(b); dlg.appendChild(box); document.body.appendChild(dlg);
       dlg.addEventListener('click', function () { dlg.close(); });
       dlg.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
     }
     var big = dlg.querySelector('img');
     big.src = img.getAttribute('srcset').split(',').pop().trim().split(' ')[0]; big.alt = img.alt;
+    dlg.querySelectorAll('.pin').forEach(function (p) { p.remove(); });
+    img.parentNode.querySelectorAll('.pin').forEach(function (p) { big.parentNode.appendChild(p.cloneNode(true)); });
     document.documentElement.style.overflow = 'hidden'; dlg.showModal();
   }
   document.querySelectorAll('main figure img').forEach(function (im) {
